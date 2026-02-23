@@ -1,0 +1,71 @@
+﻿<hr class="my-5">
+<div class="p-4 bg-body-tertiary rounded-3 shadow-sm border border-primary">
+    <h5 class="fw-bold mb-3"><i class="bi bi-chat-left-text"></i> Yorum Yap</h5>
+
+    <div class="mb-3">
+        <input type="text" id="yorumAd" class="form-control mb-2" placeholder="Adınız Soyadınız">
+        <textarea id="yorumIcerik" class="form-control" rows="3" placeholder="Bu yazı hakkında ne düşünüyorsun?"></textarea>
+    </div>
+    <button type="button" onclick="yorumEkle()" class="btn btn-primary px-4">Yorumu Yayınla</button>
+
+    <div id="yorumlarListesi" class="mt-4">
+        <h6 class="text-muted border-bottom pb-2">Yorumlar</h6>
+
+        <div class="card mb-2 border-0 bg-light-subtle shadow-sm">
+            <div class="card-body p-2 d-flex align-items-center">
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2" style="width: 35px; height: 35px;">
+                    <i class="bi bi-person-badge-fill"></i>
+                </div>
+                <div>
+                    <p class="mb-0 small fw-bold text-primary">Admin Safa</p>
+                    <p class="mb-0 small">Değerli yorumlarınızı bekliyorum arkadaşlar! Kodla kalın.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function yorumEkle() {
+        const ad = document.getElementById('yorumAd').value;
+        const icerik = document.getElementById('yorumIcerik').value;
+        const liste = document.getElementById('yorumlarListesi');
+
+        if (ad === "" || icerik === "") {
+            alert("Lütfen adınızı ve yorumunuzu yazın!");
+            return;
+        }
+
+        // --- RASTGELE İKON SEÇİMİ ---
+        const ikonlar = [
+            'bi-person-fill', 'bi-person-circle', 'bi-person-bounding-box',
+            'bi-person-vcard', 'bi-person-arms-up', 'bi-emoji-smile',
+            'bi-robot', 'bi-incognito', 'bi-ghost', 'bi-lightning-charge'
+        ];
+        const rastgeleIkon = ikonlar[Math.floor(Math.random() * ikonlar.length)];
+        // ----------------------------
+
+        const yeniYorum = document.createElement('div');
+        yeniYorum.className = "card mb-2 border-0 bg-light-subtle shadow-sm animate__animated animate__fadeIn";
+
+        yeniYorum.innerHTML = `
+            <div class="card-body p-2 d-flex align-items-start">
+                <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center me-2 mt-1" style="width: 35px; height: 35px; min-width: 35px;">
+                    <i class="bi ${rastgeleIkon}"></i>
+                </div>
+                <div class="w-100">
+                    <div class="d-flex justify-content-between">
+                        <p class="mb-0 small fw-bold text-primary">${ad}</p>
+                        <span class="text-muted" style="font-size: 0.7rem;">Şimdi</span>
+                    </div>
+                    <p class="mb-0 small">${icerik}</p>
+                </div>
+            </div>
+        `;
+
+        liste.insertBefore(yeniYorum, liste.children[1]);
+
+        document.getElementById('yorumAd').value = "";
+        document.getElementById('yorumIcerik').value = "";
+    }
+</script>

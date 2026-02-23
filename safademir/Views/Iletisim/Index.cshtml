@@ -1,0 +1,45 @@
+﻿@model SafaWebSitesi.Models.IletisimModel
+
+@{
+    ViewData["Title"] = "İletişim";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="text-center mb-4">Benimle İletişime Geç</h2>
+
+        @if (ViewBag.Mesaj != null)
+        {
+            <div class="alert @(ViewBag.Durum == "basarili" ? "alert-success" : "alert-danger")">
+                @ViewBag.Mesaj
+            </div>
+        }
+
+        <form asp-controller="Iletisim" asp-action="Index" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Adınız Soyadınız</label>
+                <input type="text" class="form-control" asp-for="AdSoyad" placeholder="Örn: Ahmet Yılmaz" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">E-Posta Adresiniz</label>
+                <input type="email" class="form-control" asp-for="Email" placeholder="ornek@email.com" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mesajınız</label>
+                <textarea class="form-control" rows="5" asp-for="Mesaj" placeholder="Mesajınızı buraya yazın..." required></textarea>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-success">Gönder</button>
+            </div>
+        </form>
+
+        <div class="mt-4 text-center">
+            <p><strong>Adres:</strong> Samsun, Türkiye</p>
+            <p><strong>Okul:</strong> Samsun Üniversitesi</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="tr" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Safa'nın Dünyası</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            padding-top: 70px;
+        }
+
+        .footer {
+            margin-top: 50px;
+            padding: 20px 0;
+        }
+
+        /* Geçiş Efekti (Yumuşak renk değişimi için) */
+        body, .card, .navbar, footer, div {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top bg-body-tertiary border-bottom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" asp-controller="Anasayfa" asp-action="Index">
+                <i class="bi bi-code-slash text-primary"></i> Safa Aydoğan Demir
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="anaMenu">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Anasayfa" asp-action="Index">Anasayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Hakkimda" asp-action="Index">Hakkımda</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Projelerim" asp-action="Index">Projelerim</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Yeteneklerim" asp-action="Index">Yetenekler</a></li>
+
+                    <li class="nav-item"><a class="nav-link" asp-controller="Blog" asp-action="Index">Blog</a></li>
+
+                    <li class="nav-item"><a class="nav-link" asp-controller="Iletisim" asp-action="Index">İletişim</a></li>
+
+                    <li class="nav-item ms-3">
+                        <button class="btn btn-outline-primary rounded-circle" id="theme-toggle" title="Temayı Değiştir">
+                            <i class="bi bi-moon-stars-fill" id="theme-icon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        @RenderBody()
+    </div>
+
+    <footer class="footer text-center text-muted bg-body-tertiary border-top">
+        <div class="container">
+            &copy; 2026 - Safa Aydoğan Demir | Samsun Üniversitesi - Backend Developer
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const toggleButton = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlElement = document.documentElement;
+
+        // Sayfa yüklendiğinde kayıtlı temayı kontrol et
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlElement.setAttribute('data-bs-theme', 'dark');
+            themeIcon.className = 'bi bi-sun-fill'; // İkonu güneş yap
+        }
+
+        toggleButton.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            htmlElement.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('theme', newTheme); // Tercihi kaydet
+
+            // İkonu değiştir
+            if (newTheme === 'dark') {
+                themeIcon.className = 'bi bi-sun-fill';
+            } else {
+                themeIcon.className = 'bi bi-moon-stars-fill';
+            }
+        });
+    </script>
+</body>
+</html>

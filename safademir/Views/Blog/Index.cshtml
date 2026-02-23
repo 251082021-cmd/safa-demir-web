@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Blog";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="display-4 fw-bold text-primary">Teknoloji & Yaşam Günlüğü</h2>
+        <p class="lead">Kod satırlarından yol çizgilerine, deneyimlerimi burada paylaşıyorum.</p>
+        <hr class="w-25 mx-auto border-2 border-primary">
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                <div class="position-relative">
+                    <img src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Android ROM" style="height: 220px; object-fit: cover;">
+                    <span class="position-absolute top-0 end-0 m-3 badge bg-primary">Android</span>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">POCO X3 Pro'da PixelOS Serüveni</h5>
+                    <p class="card-text text-muted">MIUI'ın hantallığından kurtulup PixelOS'un akıcılığına geçiş sürecim ve performans testleri.</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-4">
+                    <a asp-controller="Blog" asp-action="Detay" asp-route-id="pixelos" class="btn btn-outline-primary w-100 rounded-pill">Devamını Oku</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                <div class="position-relative">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Data API" style="height: 220px; object-fit: cover;">
+                    <span class="position-absolute top-0 end-0 m-3 badge bg-success">Backend & API</span>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Mobil Uygulamalarda API Yönetimi</h5>
+                    <p class="card-text text-muted">Hava durumu projemi geliştirirken kullandığım REST API mimarisi ve verilerin asenkron olarak işlenmesi üzerine teknik bir inceleme.</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-4">
+                    <a asp-controller="Blog" asp-action="Detay" asp-route-id="api-yonetimi" class="btn btn-outline-success w-100 rounded-pill">Devamını Oku</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm border-0 overflow-hidden">
+                <div class="position-relative">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Backend" style="height: 220px; object-fit: cover;">
+                    <span class="position-absolute top-0 end-0 m-3 badge bg-dark">Yazılım</span>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Neden Backend'i Seçtim?</h5>
+                    <p class="card-text text-muted">Makinelerin dünyasından kodların dünyasına... Mühendislik mantığının backend mimarisine katkısı.</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-4">
+                    <a asp-controller="Blog" asp-action="Detay" asp-route-id="neden-backend" class="btn btn-outline-success w-100 rounded-pill">Devamını Oku</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-5 p-4 bg-body-tertiary rounded-4 text-center border">
+        <h4 class="fw-bold">Beni Takipte Kal!</h4>
+        <p class="mb-0 text-muted">Yeni projeler ve teknik yazılar çok yakında burada olacak.</p>
+    </div>
+</div>
