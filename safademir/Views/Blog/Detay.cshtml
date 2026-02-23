@@ -1,24 +1,77 @@
-﻿<hr class="my-5">
-<div class="p-4 bg-body-tertiary rounded-3 shadow-sm border border-primary">
-    <h5 class="fw-bold mb-3"><i class="bi bi-chat-left-text"></i> Yorum Yap</h5>
+﻿@{
+    ViewData["Title"] = "Blog Detay";
+    var yaziId = ViewBag.YaziId as string;
+}
 
-    <div class="mb-3">
-        <input type="text" id="yorumAd" class="form-control mb-2" placeholder="Adınız Soyadınız">
-        <textarea id="yorumIcerik" class="form-control" rows="3" placeholder="Bu yazı hakkında ne düşünüyorsun?"></textarea>
-    </div>
-    <button type="button" onclick="yorumEkle()" class="btn btn-primary px-4">Yorumu Yayınla</button>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <a asp-action="Index" class="btn btn-link mb-4 p-0 text-decoration-none text-primary">
+                <i class="bi bi-arrow-left"></i> Blog Listesine Dön
+            </a>
 
-    <div id="yorumlarListesi" class="mt-4">
-        <h6 class="text-muted border-bottom pb-2">Yorumlar</h6>
+            <div class="blog-post-content">
+                @if (yaziId == "pixelos")
+                {
+                    <h1 class="fw-bold mb-3">POCO X3 Pro'da PixelOS Serüveni</h1>
+                    <p class="text-muted">Yayınlanma: 2026-02-20 | Kategori: Android</p>
+                    <img src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&w=1200&q=80" class="img-fluid rounded-4 mb-4 shadow" alt="PixelOS">
+                    <div class="fs-5">
+                        <p>Xiaomi cihazların klasik arayüzü olan MIUI'dan sıkılınca, cihazın gerçek potansiyelini görmek için PixelOS kurmaya karar verdim. PixelOS, Google Pixel cihazlardaki saf Android deneyimini bize sunuyor.</p>
+                        <h4 class="mt-4">Neden PixelOS?</h4>
+                        <p>Öncelikle bloatware (gereksiz yüklü gelen uygulamalar) yok. Sistem inanılmaz akıcı ve batarya performansı %20 civarında arttı. Kurulum süreci biraz riskli olsa da sonuç mükemmel!</p>
+                    </div>
+                }
+                else if (yaziId == "api-yonetimi")
+                {
+                    <h1 class="fw-bold mb-3">Mobil Uygulamalarda API Yönetimi</h1>
+                    <p class="text-muted">Yayınlanma: 2026-02-15 | Kategori: Backend</p>
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" class="img-fluid rounded-4 mb-4 shadow" alt="API">
+                    <div class="fs-5">
+                        <p>Hava durumu projemi geliştirirken en çok zorlandığım ve öğrendiğim konu API entegrasyonuydu. OpenWeatherMap üzerinden aldığım JSON verilerini C# ile asenkron olarak işlemek projenin kalbiydi.</p>
+                        <h4 class="mt-4">Teknik Detaylar</h4>
+                        <p>HTTP Client kullanarak gelen verileri Newtonsoft.Json ile parse ettim. Bu sayede uygulama donmadan verileri çekebiliyor ve kullanıcıya anlık olarak gösterebiliyoruz.</p>
+                    </div>
+                }
+                else if (yaziId == "neden-backend")
+                {
+                    <h1 class="fw-bold mb-3">Neden Backend'i Seçtim?</h1>
+                    <p class="text-muted">Yayınlanma: 2026-02-10 | Kategori: Kariyer</p>
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80" class="img-fluid rounded-4 mb-4 shadow" alt="Backend">
+                    <div class="fs-5">
+                        <p>Mühendislik kökenli biri olarak (Makine Resim Konstrüksiyon), işlerin nasıl göründüğünden ziyade nasıl "çalıştığı" her zaman daha çok ilgimi çekmiştir. Yazılım dünyasında da bu ilginin karşılığı tam olarak Backend.</p>
+                        <h4 class="mt-4">Mantık ve Mimari</h4>
+                        <p>Veritabanı tasarımı, algoritmaların optimize edilmesi ve sistem güvenliği... Backend tarafında yazdığınız bir kod, binlerce verinin doğru akmasını sağlıyor. Bu güç ve sorumluluk beni bu alana bağladı.</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning">Yazı içeriği yüklenemedi. Lütfen blog listesine dönüp tekrar deneyin.</div>
+                }
+            </div>
 
-        <div class="card mb-2 border-0 bg-light-subtle shadow-sm">
-            <div class="card-body p-2 d-flex align-items-center">
-                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2" style="width: 35px; height: 35px;">
-                    <i class="bi bi-person-badge-fill"></i>
+            <hr class="my-5">
+            <div class="p-4 bg-body-tertiary rounded-3 shadow-sm border border-primary">
+                <h5 class="fw-bold mb-3"><i class="bi bi-chat-left-text"></i> Yorum Yap</h5>
+                <div class="mb-3">
+                    <input type="text" id="yorumAd" class="form-control mb-2" placeholder="Adınız Soyadınız">
+                    <textarea id="yorumIcerik" class="form-control" rows="3" placeholder="Bu yazı hakkında ne düşünüyorsun?"></textarea>
                 </div>
-                <div>
-                    <p class="mb-0 small fw-bold text-primary">Admin Safa</p>
-                    <p class="mb-0 small">Değerli yorumlarınızı bekliyorum arkadaşlar! Kodla kalın.</p>
+                <button type="button" onclick="yorumEkle()" class="btn btn-primary px-4">Yorumu Yayınla</button>
+
+                <div id="yorumlarListesi" class="mt-4">
+                    <h6 class="text-muted border-bottom pb-2">Yorumlar</h6>
+                    <div class="card mb-2 border-0 bg-light-subtle shadow-sm">
+                        <div class="card-body p-2 d-flex align-items-center">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2" style="width: 35px; height: 35px;">
+                                <i class="bi bi-person-badge-fill"></i>
+                            </div>
+                            <div>
+                                <p class="mb-0 small fw-bold text-primary">Admin Safa</p>
+                                <p class="mb-0 small">Değerli yorumlarınızı bekliyorum arkadaşlar!</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -36,18 +89,11 @@
             return;
         }
 
-        // --- RASTGELE İKON SEÇİMİ ---
-        const ikonlar = [
-            'bi-person-fill', 'bi-person-circle', 'bi-person-bounding-box',
-            'bi-person-vcard', 'bi-person-arms-up', 'bi-emoji-smile',
-            'bi-robot', 'bi-incognito', 'bi-ghost', 'bi-lightning-charge'
-        ];
+        const ikonlar = ['bi-person-fill', 'bi-robot', 'bi-emoji-smile', 'bi-lightning-charge'];
         const rastgeleIkon = ikonlar[Math.floor(Math.random() * ikonlar.length)];
-        // ----------------------------
 
         const yeniYorum = document.createElement('div');
         yeniYorum.className = "card mb-2 border-0 bg-light-subtle shadow-sm animate__animated animate__fadeIn";
-
         yeniYorum.innerHTML = `
             <div class="card-body p-2 d-flex align-items-start">
                 <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center me-2 mt-1" style="width: 35px; height: 35px; min-width: 35px;">
@@ -62,9 +108,7 @@
                 </div>
             </div>
         `;
-
         liste.insertBefore(yeniYorum, liste.children[1]);
-
         document.getElementById('yorumAd').value = "";
         document.getElementById('yorumIcerik').value = "";
     }
